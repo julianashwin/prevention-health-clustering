@@ -15,9 +15,11 @@ inputs — the health measure and the cost index — in order:
 | `07_build_health_contract.py` | `data/processed/contracts/health_lifecycle_20_89_minobs3_v1`: the clustering contract on the health measure, carrying `theta` and `h` as metrics (38,963 people), with `frailty` and `logfrailty` as auxiliary columns |
 | `08_build_multidim_health_contract.py` | `data/processed/contracts/multidim_health_20_89_minobs3_v1`: the multidimensional contract, the health contract's people with the mental GRM (`theta_ment_nodepr`, from the archived GRM-2 banks) on every row, carrying `theta`, `h`, `theta_ment_nodepr` and the death event on each decedent's last row (38,181 people, 2,045 deaths) |
 | `06_build_observables.py` | `data/processed/measures/observables.parquet` and `observables_person.parquet`: equivalised household net income as within-wave percentile ranks, and highest qualification, read from the raw tab files; the paper's observational comparison |
+| `09_build_lifestyle.py` | `data/processed/measures/lifestyle.parquet` and `lifestyle_person.parquet`: smoking, AUDIT-C, diet, activity, BMI, sleep, loneliness, health checks, services, the 65+ social care module, caring, work and disability benefits (`measures/lifestyle.py`); candidate observables, see `extra_variables.md` |
+| `10_build_family.py` | `data/processed/measures/family.parquet` and `family_person.parquet`: parents alive and their ages, early parental death, parental background, linked parents' own health and death; proxies for inherited health, see `extra_variables.md` |
 
 ```bash
-cd ~/Documents/GitHub/prevention-health-clustering && for s in data_cleaning/0*.py; do PYTHONPATH=src .venv/bin/python "$s" || break; done
+cd ~/Documents/GitHub/prevention-health-clustering && for s in data_cleaning/0*.py data_cleaning/1*.py; do PYTHONPATH=src .venv/bin/python "$s" || break; done
 ```
 
 All reusable logic lives in `src/prevention_health_clustering/{data,contracts,measures}`;

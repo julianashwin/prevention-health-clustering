@@ -73,3 +73,12 @@ Run these from the repo root, in this order. Everything except the check figures
 | Checks | `.venv/bin/python descriptives/psid/01_psid_health_checks.py` | three figures in `descriptives/psid/figures/` and `artifacts/descriptives/psid/psid_health_checks.csv` |
 
 The checks compare PSID with the UKHLS using only aggregate files the UKHLS scripts already write (the item parameters, the latent age profile, the Exhibit 1 profiles, and the ceiling and mortality tables). None of these scripts reads UKHLS microdata or writes outside the PSID folders. `PSID_CROSSWALK.md` documents the variables and the choices behind them.
+
+## Lifestyle and family history
+
+Two more builders, run after the panel and the health measure, add candidate observables that are not in the panel. `../extra_variables.md` describes both, with coverage and caveats.
+
+| Step | Command | Writes |
+|---|---|---|
+| Lifestyle | `.venv/bin/python data_cleaning/psid/06_build_psid_lifestyle.py` | `data/processed/psid/measures/psid_lifestyle.parquet` (activity, drinking, smoking history, vaping, life satisfaction, wealth 1999-2023) and `psid_childhood.parquet` (health before 17) |
+| Family | `.venv/bin/python data_cleaning/psid/07_build_psid_family.py` | `data/processed/psid/measures/psid_family.parquet`: biological parents from the birth history, their longevity and their own health in the panel |
